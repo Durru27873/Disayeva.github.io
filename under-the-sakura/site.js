@@ -1,7 +1,7 @@
 const header = document.querySelector("#site-header");
 const page = document.body.dataset.page;
 const brand = '<span class="brand-flower" aria-hidden="true">✿</span> ' + portfolio.name;
-const nav = [["Home", "index.html", "home"], ["About", "about.html", "about"], ["Projects", "projects.html", "projects"], ["Play", "play.html", "play"]];
+const nav = [["Home", "index.html", "home"], ["About", "about.html", "about"], ["Projects", "projects.html", "projects"], ["Play", "/play.html", "starlight"]];
 header.innerHTML = '<a class="skip" href="#main">Skip to content</a><div class="wrap nav-inner"><a class="brand" href="index.html">' + brand + '</a><nav aria-label="Main navigation">' +
   nav.map(([label, url, key]) => '<a href="' + url + '"' + ((page === key || (page === "project" && key === "projects")) ? ' aria-current="page"' : '') + '>' + label + '</a>').join("") + '</nav></div>';
 const gitIcon = '<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.55.1.75-.24.75-.53v-2c-3.08.67-3.73-1.31-3.73-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.7.07-.69.07-.69 1.12.08 1.7 1.14 1.7 1.14 1 .17 1.87 1.72 3.2.8.1-.72.4-1.21.7-1.48-2.46-.28-5.04-1.23-5.04-5.48 0-1.22.43-2.22 1.14-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.5 10.5 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.71.78 1.14 1.78 1.14 3 0 4.26-2.59 5.2-5.06 5.47.4.35.75 1.02.75 2.06v3.11c0 .3.2.64.76.53A11.1 11.1 0 0 0 12 .9Z"/></svg>';
