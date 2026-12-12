@@ -3,6 +3,12 @@
   const toggle = document.querySelector("#music-toggle");
   const volume = document.querySelector("#music-volume");
   const message = document.querySelector("#music-status");
+  const afterHours = new URLSearchParams(location.search).get("mode") === "after-hours";
+  const trackName = afterHours ? "Emergency Channel" : "Lantern Walk";
+  if (afterHours) {
+    music.src = "assets/after-hours.wav";
+    document.querySelector(".track-info strong").textContent = trackName;
+  }
   const volumeKey = "ada-escape:music-volume";
   let requested = false;
   let playAttempt = 0;
@@ -24,7 +30,7 @@
   function drawButton() {
     const playing = !music.paused;
     toggle.dataset.playing = String(playing);
-    toggle.title = playing ? "Pause Lantern Walk" : "Play Lantern Walk";
+    toggle.title = playing ? `Pause ${trackName}` : `Play ${trackName}`;
     toggle.setAttribute("aria-label", toggle.title);
     toggle.firstElementChild.textContent = playing ? "Ⅱ" : "▶";
   }
@@ -32,12 +38,12 @@
     const attempt = ++playAttempt;
     if (!requested || document.hidden) {
       music.pause();
-      message.textContent = requested ? "" : "Lantern Walk is paused.";
+      message.textContent = requested ? "" : `${trackName} is paused.`;
       return;
     }
     try {
       await music.play();
-      if (attempt === playAttempt) message.textContent = "Lantern Walk is playing.";
+      if (attempt === playAttempt) message.textContent = `${trackName} is playing.`;
     } catch {
       if (attempt !== playAttempt) return;
       requested = false;
@@ -45,6 +51,7 @@
       drawButton();
     }
   }
+  drawButton();
   toggle.addEventListener("click", () => {
     requested = !requested;
     syncPlayback();
