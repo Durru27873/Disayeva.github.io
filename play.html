@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/under-the-sakura/">
+  <title>Starlight Path | Play my CV</title>
+  <link rel="stylesheet" href="/css/play.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a class="on" href="/play.html" aria-current="page">Play</a>
+  </nav>
+
+  <main class="stage">
+    <canvas id="game" width="960" height="540" aria-label="Starlight Path platformer game"></canvas>
+
+    <div class="hud">
+      <span class="pill" id="hudStars"></span>
+      <span class="pill" id="hudBeacons"></span>
+      <span class="pill" id="hudTime"></span>
+      <span class="sp"></span>
+      <button class="pill" id="mute" type="button"></button>
+      <a class="pill" id="skip" href="about.html">Skip game, read CV</a>
+    </div>
+
+    <div id="prompt"></div>
+
+    <section class="overlay" id="title">
+      <div class="card">
+        <h1>Starlight Path</h1>
+        <p class="sub">Walk across the night sky and light four beacons. Each one opens a part of my CV.</p>
+        <p>Move: arrows or A / D. Jump: W, up arrow or Space. Light a beacon: E.<br>
+           Jump on the purple static to clear it. M mutes the music.</p>
+        <button class="btn" id="start" type="button">Start with sound</button>
+        <p><a href="about.html">Skip game, read CV</a></p>
+      </div>
+    </section>
+
+    <section class="overlay hidden" id="modal"><div class="card" id="card"></div></section>
+
+    <div class="touch">
+      <div><button data-k="l" aria-label="Left">◀</button><button data-k="r" aria-label="Right">▶</button></div>
+      <div><button data-k="a">E</button><button data-k="j">Jump</button></div>
+    </div>
+  </main>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/play.js"></script>
+</body>
+</html>
