@@ -1,37 +1,44 @@
-# Durru Isayeva
+# Durru Isayeva · ADA Escape
 
-A BSIT portfolio for Durru Isayeva, Class of 2030, featuring the original spring-garden game Under the Sakura. The site runs on plain HTML, CSS, JavaScript, and Canvas, with bundled artwork and no build step, external font request, or audio.
+A static, accessible portfolio and top-down campus escape game built with HTML, CSS, vanilla JavaScript, and Canvas. The campus map is fictional and original. It runs directly in the browser and includes an original instrumental soundtrack.
 
-## Preview
+## Preview locally
 
-1. Unzip the source package and open the `under-the-sakura` folder.
-2. For a quick preview, open `index.html` in a browser. To reliably test journal persistence across pages, serve the folder over HTTP.
-3. In a terminal inside the folder, run `python3 -m http.server 8000` and visit [localhost:8000](http://localhost:8000/).
+From the folder containing `play.html`, start a local web server.
 
-In Free Roam, use WASD, arrow keys, or the direction pad. Interact at a landmark with Enter or the Interact button. Escape closes panels. In Guided Tour, scroll the Garden Stops list to walk forward or backward, or use the selector and Previous/Next buttons. Use **Open this stop** to view the activity or introduction. The journal saves three possible stamps in the current browser. Direct project pages are always available from Projects.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-## Edit portfolio content
+Open [http://localhost:8000](http://localhost:8000). The site also works when opening `index.html` directly, but serving it over HTTP is recommended for consistent browser behavior.
 
-- Edit `data.js` for the biography, project details, illustrations, captions, video links, and repository URL. The same entries feed home previews, project pages, and the garden panels.
-- `team` is the documented description of what the team made. `contribution` is Durru’s documented contribution. List confirmed tools or programming languages in `tools`. Empty fields stay out of the published layout.
-- Put approved images in `assets/`. For an approved lead photo, set `art` and `caption`. Add gallery records of the form `{ src: "assets/photo.jpg", alt: "What appears in the image", caption: "Project context" }`.
-- Add the public repository URL to `portfolio.repository` to activate the GitHub footer link.
-- The three current lead visuals are original illustrations. The Hour of Code and EV3 Robotics entries include the team descriptions, Durru’s roles, and YouTube and Vimeo links from the supplied Team 46 reports. The Logic Gates team description, individual role, tools, and video are pending documentation. Project photos can be added through the gallery records.
-- `world.js` defines the original pixel-art map, sprite, landmarks, and walkable paths. `game.js` handles navigation, activities, dialogue, and journal progress.
+## Play ADA Escape
+
+- Walk with **WASD**, the arrow keys, or the touch direction pad. Click or tap anywhere on the campus map to walk there; click Buildings **A**, **C**, or **E** to travel to their puzzle stations.
+- Hold **Shift** or **B** (or the on-screen Run button) to sprint. Press **G** or tap **Path** to see a safe route to the next station or exit for three seconds. Press **C** to switch Durru’s outfit.
+- Use **Enter**, **Space**, or the on-screen **A / Action** button near a station or exit.
+- Open **Guide** for the step-by-step mission loop, scanner readings, and controls.
+- Follow the scanner’s text bearing and signal meter. Press **E**, tap **Scan**, or click a station building when nearby to identify it; then use **Enter**, the interaction button, or click the building again to open its puzzle.
+- Open **Mission Log** from the scanner HUD for the station statuses and campus clues. Solved entries include the project recap, contribution, project page, and video links.
+- Solve the three room puzzles in any order: test all four AND-gate inputs in the Logic Lab, route a boat in the Teaching Studio, and program the EV3 on its track in the Robotics Lab.
+- Each solved room grants an access token and reveals an achievement prize. Collect all three, then interact with the south gate.
+- Use **Hint**, **Retry puzzle**, and the EV3 **Reset robot** control inside rooms. **Start over** clears stations, tokens, and the timer after confirmation.
+- Press **Escape** to close a puzzle. Reduced-motion preferences are respected.
+- Press the play button beside **Lantern Walk** for the 70-second original instrumental loop. The volume slider remembers your setting. Music pauses while the tab is hidden.
+- The game saves identified stations, earned tokens, position, outfit, and elapsed time in this browser. Each project's **Visit** link leads to its matching station. A confirmed restart begins a fresh run.
+- The enlarged, framed pixel-art campus is outdoors: ADA Gardens fills the east side; Buildings A–D, Building E’s E125 auditorium, the southwest Student Center and Library, and the central Welcome Center are connected by campus paths. Decorative cats and crows do not block movement or affect puzzles.
+- The Logic Lab challenge is set at the large E125 auditorium in Building E.
+
+## Edit portfolio and game content
+
+- `data.js` is the shared source for the biography, achievements, skills, projects, videos, local artwork, and repository link used on About, Projects, and in-game project panels.
+- `escape.js` contains movement, campus collision, room puzzles, access tokens, and the escape flow. `play.html` and `escape.css` define its accessible interface and responsive layout.
+- `soundtrack.js` controls the bundled `assets/lantern-walk.mp3` score.
+- The images in `assets/` are portfolio artwork, not photographs of the supplied real projects. The captions identify them as illustrations. Add approved project photos to `assets/` and update each project's `art`, `caption`, or `gallery` data when they are available.
+- Home, About, Projects, and individual project pages remain directly accessible from the navigation.
 
 ## Publish with GitHub Pages
 
-1. Create an empty **public** repository in Durru’s GitHub account. Add its URL to `data.js`. Keep all five HTML files and their companion files at the repository root.
-2. Track and commit real source changes. Push the main branch to the GitHub repository.
-3. Open **Settings → Pages → Build and deployment**. Select **Deploy from a branch**, then **main** and **/ (root)**, and save. The Pages settings show the live URL once deployment finishes.
-4. Open the deployed site on a phone and desktop. Test all project links and open the EV3 video in a normal browser. Journal progress is local to the deployed site’s origin.
+All site links are relative, and no build step is needed. For this repository, configure GitHub Pages to deploy the `main` branch from `/(root)`; the site files remain inside `under-the-sakura/`.
 
-## Assignment checklist
-
-- [ ] **Public GitHub Pages URL.** Add the published URL here once the deployment is live.
-- [ ] **Public repository with real development commits.** Add the repository URL here and verify the commit history is public.
-- [ ] **Full AI development chat exported as Markdown.** Export the complete conversation from the chat client, save it as `AI-DEVELOPMENT-CHAT.md`, and include it with the assignment submission as required.
-
-## Verification
-
-The site was tested in Chrome at 375 px and 1440 px. Checks covered the title screen, keyboard and touch movement, pond collision, forward and reverse tour scrolling, reduced-motion travel, dialog focus and Escape, all three activities, saved journal stamps, and direct project links. YouTube’s public metadata endpoint resolved the supplied EV3 video as SITE 1101 Team Project 46. The portfolio preserves the supplied URL.
+After deployment, the game is available at `https://disayeva.github.io/under-the-sakura/play.html`. See the repository's root `README.md` for the publishing steps. Test the live site on desktop and phone after publishing.

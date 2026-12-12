@@ -14,7 +14,8 @@ const picture = project => '<figure class="project-picture"><img src="' + projec
 const projectDetails = project => [
   ["What we built", project.team],
   ["My contribution", project.contribution],
-  ["Tools", project.tools.join(", ")]
+  ["Tools and skills", project.tools.join(", ")],
+  ["ADA Escape prize", portfolio.achievements.find(item => item.id === project.prizeId)?.title || ""]
 ].filter(([, value]) => value).map(([title, value]) => '<section><h2>' + title + '</h2><p>' + value + '</p></section>').join("");
 const videoLink = project => project.video
   ? '<a class="button primary project-video" href="' + project.video + '" aria-label="Watch the ' + project.title + ' project video">Watch project video <span aria-hidden="true">↗</span></a>'
@@ -28,8 +29,8 @@ if (cards) cards.innerHTML = portfolio.projects.map(project =>
   '<article class="card ' + project.theme + '"><a class="card-image" href="' + projectURL(project) + '" tabindex="-1" aria-hidden="true"><img src="' + project.art + '" alt=""></a><div class="card-body"><p class="eyebrow">' + project.category + '</p><h3>' + project.title + '</h3><p>' + project.summary + '</p><a class="text-link" href="' + projectURL(project) + '">View project <span aria-hidden="true">↗</span></a></div></article>'
 ).join("");
 const about = document.querySelector("#about-content");
-const aboutText = () => '<p class="lede">' + portfolio.about + '</p><div class="about-grid"><section><h2>Education</h2><p>' + portfolio.degree + '</p></section><section><h2>Activities &amp; qualifications</h2><ul>' + portfolio.credentials.map(item => '<li>' + item + '</li>').join("") + '</ul></section><section><h2>Languages</h2><p>' + portfolio.languages.join(", ") + '</p></section></div>';
-if (about) about.innerHTML = '<p class="eyebrow">✿ SAKURA COURTYARD</p><h1>' + portfolio.name + '</h1>' + aboutText() + '<a class="button primary" href="projects.html">Explore my projects <span aria-hidden="true">↗</span></a>';
+const aboutText = () => '<p class="lede">' + portfolio.about + '</p><div class="about-grid"><section><h2>Education</h2><p>' + portfolio.degree + '</p><p>ADA University · Originally from ' + portfolio.hometown + '</p></section><section><h2>Achievements</h2><ul>' + portfolio.achievements.map(item => '<li><strong>' + item.title + '</strong> — ' + item.description + '</li>').join("") + '</ul></section><section><h2>Interests</h2><p>' + portfolio.interests.join(", ") + '</p></section><section><h2>Coursework skills</h2><ul>' + portfolio.skills.map(item => '<li>' + item + '</li>').join("") + '</ul></section><section><h2>Languages</h2><p>' + portfolio.languages.join(", ") + '</p></section></div>';
+if (about) about.innerHTML = '<p class="eyebrow">ADA UNIVERSITY · CLASS OF 2030</p><h1>' + portfolio.name + '</h1>' + aboutText() + '<a class="button primary" href="projects.html">Explore my projects <span aria-hidden="true">↗</span></a>';
 const projectGallery = project => project.gallery.length
   ? '<section><h2>Project gallery</h2><div class="gallery">' + project.gallery.map(item => '<figure><img src="' + item.src + '" alt="' + item.alt + '" loading="lazy"><figcaption>' + item.caption + '</figcaption></figure>').join("") + '</div></section>'
   : '';
@@ -38,7 +39,7 @@ if (detail) {
   const project = portfolio.projects.find(item => item.id === new URLSearchParams(location.search).get("id"));
   if (project) {
     document.title = project.title + " · " + portfolio.name;
-    detail.innerHTML = '<a class="text-link back" href="projects.html">← All projects</a><p class="eyebrow">' + project.category + '</p><h1>' + project.title + '</h1><p class="lede">' + project.summary + '</p>' + videoSection(project) + '<div class="details">' + projectDetails(project) + '</div>' + picture(project) + projectGallery(project) + '<div class="project-actions"><a class="button primary" href="play.html?mode=tour&amp;stop=' + project.id + '">Try the garden activity <span aria-hidden="true">↗</span></a>' + '</div>';
+    detail.innerHTML = '<a class="text-link back" href="projects.html">← All projects</a><p class="eyebrow">' + project.category + '</p><h1>' + project.title + '</h1><p class="lede">' + project.summary + '</p>' + videoSection(project) + '<div class="details">' + projectDetails(project) + '</div>' + picture(project) + projectGallery(project) + '<div class="project-actions"><a class="button primary" href="play.html?station=' + encodeURIComponent(project.id) + '">Visit the ' + project.stop + ' <span aria-hidden="true">↗</span></a></div>';
   } else {
     detail.innerHTML = '<h1>Project unavailable</h1><a class="text-link" href="projects.html">Browse all projects →</a>';
   }
