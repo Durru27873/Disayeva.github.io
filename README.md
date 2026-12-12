@@ -1,29 +1,26 @@
-# Durru Isayeva · Interactive Portfolio
+# Durru Isayeva · Portfolio
 
-Static portfolio with two browser games: Starlight Path and ADA Escape. No build step is required.
+A static portfolio and interactive garden game built with vanilla HTML, CSS, and JavaScript. No build step is required. The repository root redirects to the portfolio at `under-the-sakura/`.
 
-## Play locally
+## Preview locally
 
 From the repository root, run:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [http://localhost:8000](http://localhost:8000) to choose a game.
+Open [http://localhost:8000](http://localhost:8000) for Home, then use the navigation for About, Projects, and Under the Sakura.
 
-- [Starlight Path](http://localhost:8000/play.html)
-- [ADA Escape](http://localhost:8000/under-the-sakura/play.html)
+- Portfolio Home: [http://localhost:8000/under-the-sakura/](http://localhost:8000/under-the-sakura/)
+- Under the Sakura: [http://localhost:8000/under-the-sakura/garden.html](http://localhost:8000/under-the-sakura/garden.html)
+- Legacy Starlight Path: [http://localhost:8000/play.html](http://localhost:8000/play.html)
+- Legacy ADA Escape: [http://localhost:8000/under-the-sakura/play.html](http://localhost:8000/under-the-sakura/play.html)
 
-## Share online with GitHub Pages
+## Publish with GitHub Pages
 
-1. Push this repository to GitHub.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
-4. Once GitHub Pages finishes deploying, share the landing page or either game:
+1. Push the repository to GitHub.
+2. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
+3. GitHub Pages serves the root redirect and the portfolio from `https://disayeva.github.io/`.
 
-   - Landing page: **https://disayeva.github.io/**
-   - Starlight Path: **https://disayeva.github.io/play.html**
-   - ADA Escape: **https://disayeva.github.io/under-the-sakura/play.html**
-
-The landing page links to both games and the full portfolio. For ADA Escape controls and project details, see [under-the-sakura/README.md](under-the-sakura/README.md).
+Portfolio content and the garden game's controls are documented in [under-the-sakura/README.md](under-the-sakura/README.md). Leave commits and publishing until you are ready.
