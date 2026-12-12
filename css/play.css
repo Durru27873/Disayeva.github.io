@@ -1,0 +1,45 @@
+* { box-sizing: border-box; margin: 0; }
+body { background: #05071a; color: #eef0ff; font-family: system-ui, "Segoe UI", sans-serif; min-height: 100vh; }
+a { color: #ffd36b; }
+
+.topbar { display: flex; gap: 20px; align-items: center; padding: 12px 20px; background: #0a0e2a; border-bottom: 1px solid #232a5e; }
+.topbar a { color: #aab2ff; text-decoration: none; }
+.topbar a.on { color: #ffd36b; }
+.topbar .brand { color: #fff; font-weight: 700; margin-right: auto; }
+
+.stage { position: relative; margin: 16px auto; width: min(96vw, calc((100vh - 100px) * 16 / 9)); aspect-ratio: 16 / 9;
+  border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #2d3678, 0 20px 60px rgba(0, 0, 0, .6); }
+canvas { width: 100%; height: 100%; display: block; }
+
+.hud { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 8px; align-items: center;
+  font-size: clamp(11px, 1.5vw, 15px); pointer-events: none; }
+.hud .sp { flex: 1; }
+.pill { background: rgba(5, 7, 26, .72); border: 1px solid #3a4390; color: #eef0ff; padding: 5px 11px; border-radius: 999px;
+  font: inherit; text-decoration: none; }
+.hud button.pill, .hud a.pill { pointer-events: auto; cursor: pointer; }
+.hud a.pill { color: #ffd36b; }
+
+#prompt { position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); background: rgba(5, 7, 26, .85);
+  border: 1px solid #ffd36b; color: #ffd36b; padding: 8px 16px; border-radius: 10px; opacity: 0; transition: opacity .15s; pointer-events: none; }
+#prompt.show { opacity: 1; }
+
+.overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(5, 7, 26, .8); backdrop-filter: blur(3px); }
+.overlay.hidden { display: none; }
+.card { max-width: 560px; max-height: 100%; overflow: auto; background: #10153a; border: 1px solid #3a4390; border-radius: 12px; padding: 24px 28px; }
+.card h1 { font-size: clamp(26px, 4vw, 40px); color: #ffd36b; margin-bottom: 6px; }
+.card h2 { font-size: clamp(20px, 3vw, 28px); color: #ffd36b; }
+.card h3 { margin-top: 14px; font-size: 16px; color: #aab2ff; }
+.card p { line-height: 1.55; margin-top: 8px; font-size: clamp(13px, 1.7vw, 16px); }
+.card .sub { color: #b7bce8; }
+.card .sum { color: #6be3b1; }
+.links { display: flex; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
+.btn { margin-top: 18px; background: #ffd36b; color: #1a1d44; border: 0; border-radius: 8px; padding: 10px 20px; font: 700 16px system-ui, sans-serif; cursor: pointer; }
+.btn:hover { background: #ffe39a; }
+:focus-visible { outline: 3px solid #6be3b1; outline-offset: 2px; }
+
+.touch { display: none; position: absolute; left: 10px; right: 10px; bottom: 10px; justify-content: space-between; pointer-events: none; }
+.touch > div { display: flex; gap: 10px; }
+.touch button { pointer-events: auto; touch-action: none; min-width: 64px; height: 56px; border-radius: 12px; border: 1px solid #5a64b8;
+  background: rgba(16, 21, 58, .75); color: #fff; font-size: 18px; }
+@media (pointer: coarse) { .touch { display: flex; } }
