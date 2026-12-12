@@ -35,10 +35,11 @@ const aboutText = () => '<p class="lede">' + portfolio.about + '</p>';
 const about = document.querySelector("#about-content");
 if (about) {
   const projectTools = [...new Set(portfolio.projects.flatMap(project => project.tools))];
-  const aboutZone = window.CV.zones.find(zone => zone.title === "About");
-  const skillsZone = window.CV.zones.find(zone => zone.title === "Skills");
-  const programmingBlock = skillsZone.blocks.find(block => block.h === "Programming languages");
-  const beyondBlock = aboutZone.blocks.find(block => block.h === "Beyond the code");
+  const zones = (window.CV && window.CV.zones) || [];
+  const aboutZone = zones.find(zone => zone.title === "About") || { blocks: [] };
+  const skillsZone = zones.find(zone => zone.title === "Skills") || { blocks: [] };
+  const programmingBlock = skillsZone.blocks.find(block => block.h === "Programming languages") || { items: [], note: "" };
+  const beyondBlock = aboutZone.blocks.find(block => block.h === "Beyond the code") || { p: "" };
   const hobbyCards = aboutZone.blocks.filter(block => block.icon).map(block =>
     '<article class="hobby-card"><span class="hobby-icon" aria-hidden="true">' + block.icon + '</span><h3>' + block.h + '</h3><p>' + block.p + '</p></article>'
   ).join("");
@@ -97,6 +98,7 @@ const detail = document.querySelector("#project-content");
 if (detail) {
   const project = portfolio.projects.find(item => item.id === new URLSearchParams(location.search).get("id"));
   if (project) {
+    document.body.dataset.project = project.id;
     document.title = project.title + " · " + portfolio.name;
     detail.innerHTML = '<a class="text-link back" href="projects.html">← All projects</a><p class="eyebrow">' + project.category + '</p><h1>' + project.title + '</h1><p class="lede">' + project.summary + '</p>' + videoSection(project) + '<div class="details">' + projectDetails(project) + '</div>' + picture(project) + projectGallery(project) + '<div class="project-actions"><a class="button primary" href="' + gardenURL(project) + '">Visit the ' + project.stop + ' <span aria-hidden="true">↗</span></a></div>';
   } else {

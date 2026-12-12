@@ -129,3 +129,250 @@ body[data-page="about"] .repo{color:var(--pink);border-color:#CDA8BB66}
   .coursework-trigger img{transition:none}
   .coursework-trigger:hover img{transform:none}
 }
+
+body[data-project="ev3"] {
+  color-scheme: dark;
+  --ink: #140b15;
+  --plum: #241326;
+  --cream: #fff2f8;
+  --pink: #ff8dc5;
+  --line: #65445f;
+  color: var(--cream);
+  background: radial-gradient(ellipse at 85% 5%, #40203c 0, transparent 36rem), var(--ink);
+}
+
+[data-project="ev3"] #site-header,
+[data-project="ev3"] #site-footer {
+  background: #180e1b;
+  border-color: var(--line);
+}
+
+[data-project="ev3"] .brand,
+[data-project="ev3"] #project-content :is(h1, h2) {
+  font-family: var(--sans);
+  font-weight: 750;
+}
+
+[data-project="ev3"] #project-content h1 {
+  font-size: clamp(42px, 7vw, 86px);
+  letter-spacing: -.065em;
+}
+
+[data-project="ev3"] #project-content h2 {
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+[data-project="ev3"] :is(.eyebrow, .back) {
+  color: var(--pink);
+}
+
+[data-project="ev3"] :is(.lede, .details p, figcaption) {
+  color: #e2c5d8;
+}
+
+[data-project="ev3"] .project-media {
+  background: linear-gradient(110deg, #3a1d37, var(--plum));
+  border-inline-start: 3px solid var(--pink);
+  padding: 16px;
+}
+
+[data-project="ev3"] .details {
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 12px;
+}
+
+[data-project="ev3"] .details section {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--plum);
+}
+
+[data-project="ev3"] .project-picture img {
+  border: 1px solid var(--line);
+}
+
+[data-project="ev3"] .primary {
+  color: #261021;
+  border-color: var(--pink);
+}
+
+[data-project="ev3"] :focus-visible {
+  outline-color: var(--pink);
+}
+
+/* Projects overview: same night-sakura theme as About */
+body[data-page="projects"] {
+  --ink: #140B13;
+  --plum: #26121F;
+  --pink: #FF79AD;
+  --cream: #FFF2F6;
+  --rose: #CDA8BB;
+  --line: #684355;
+  color-scheme: dark;
+  background: radial-gradient(ellipse 60rem 28rem at 92% 0, #3a1b36 0, transparent 70%), var(--ink);
+  color: var(--cream);
+}
+
+body[data-page="projects"] #site-header {
+  background: #140B13;
+  border-bottom-color: #CDA8BB55;
+}
+
+body[data-page="projects"] #site-footer {
+  background: #1b1019;
+  color: var(--rose);
+  border-color: var(--line);
+}
+
+body[data-page="projects"] :focus-visible {
+  outline-color: var(--pink);
+}
+
+body[data-page="projects"] .repo {
+  color: var(--pink);
+  border-color: #CDA8BB66;
+}
+
+body[data-page="projects"] .editorial {
+  padding-block: 66px 72px;
+}
+
+body[data-page="projects"] .editorial > .eyebrow {
+  margin-bottom: 11px;
+  color: var(--pink);
+}
+
+body[data-page="projects"] :is(h1, h3) {
+  font-family: "Arial Narrow", "Roboto Condensed", "Aptos Narrow", Impact, sans-serif;
+  font-weight: 800;
+  letter-spacing: .015em;
+}
+
+body[data-page="projects"] h1 {
+  margin: 0;
+  font-size: clamp(48px, 7vw, 82px);
+}
+
+body[data-page="projects"] .lede {
+  max-width: 64ch;
+  margin: 17px 0 38px;
+  color: var(--cream);
+  font-size: 18px;
+}
+
+body[data-page="projects"] .cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+body[data-page="projects"] .card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #CDA8BB66;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #26121F, #1b1019);
+  transition: border-color .2s ease;
+}
+
+body[data-page="projects"] .card:hover,
+body[data-page="projects"] .card:focus-within {
+  border-color: var(--pink);
+}
+
+body[data-page="projects"] .card-image {
+  background: #1b1019;
+  border-bottom: 1px solid var(--line);
+}
+
+body[data-page="projects"] .card-image img {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #1b1019;
+}
+
+body[data-page="projects"] .card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px;
+}
+
+body[data-page="projects"] .card-body > .eyebrow {
+  color: var(--pink);
+}
+
+body[data-page="projects"] .card h3 {
+  margin: 6px 0 12px;
+  font-size: 27px;
+  line-height: 1.1;
+}
+
+body[data-page="projects"] .card h3 a:hover {
+  color: var(--pink);
+}
+
+body[data-page="projects"] .card-body > p.project-summary,
+body[data-page="projects"] .card-body > p.contribution {
+  color: var(--rose);
+  line-height: 1.55;
+}
+
+body[data-page="projects"] .contribution strong {
+  color: var(--cream);
+}
+
+body[data-page="projects"] .card-body > p.project-caption {
+  color: var(--rose);
+  opacity: .85;
+}
+
+body[data-page="projects"] .card-actions {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+body[data-page="projects"] .card .text-link {
+  min-height: 44px;
+  color: var(--pink);
+}
+
+body[data-page="projects"] .card-actions .project-video {
+  min-height: 44px;
+  background: var(--pink);
+  border-color: #eca3bd;
+  color: #302033;
+}
+
+body[data-page="projects"] .card-actions .project-video:hover {
+  background: #ffc1d5;
+}
+
+@media (min-width: 651px) and (max-width: 1023px) {
+  body[data-page="projects"] .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  body[data-page="projects"] .cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  body[data-page="projects"] .editorial {
+    padding-block: 46px 48px;
+  }
+
+  body[data-page="projects"] .lede {
+    margin-bottom: 28px;
+  }
+
+  body[data-page="projects"] .card-body {
+    padding: 18px;
+  }
+}
