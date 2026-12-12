@@ -3,11 +3,81 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="refresh" content="0; url=under-the-sakura/index.html">
-    <title>Durru Isayeva · ADA Escape</title>
-    <link rel="canonical" href="under-the-sakura/index.html">
+    <meta name="theme-color" content="#211722">
+    <title>Durru Isayeva · Choose a game</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: system-ui, sans-serif;
+        background: #211722;
+        color: #fff3e8;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        place-items: center;
+        padding: 2rem 1rem;
+        background:
+          radial-gradient(ellipse at 50% 0, #693447 0, transparent 55%),
+          #211722;
+      }
+
+      main { width: min(100%, 880px); }
+      .eyebrow { color: #f0abc2; font-size: .8rem; font-weight: 800; letter-spacing: .16em; }
+      h1 { margin: .4rem 0; font-family: Georgia, serif; font-size: clamp(2.4rem, 8vw, 4.5rem); }
+      .intro { max-width: 46rem; color: #dfcbd2; line-height: 1.7; }
+      .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; margin-top: 2rem; }
+
+      .game {
+        display: flex;
+        min-height: 230px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+        border: 1px solid #9a6d83;
+        border-radius: 1.25rem;
+        background: linear-gradient(145deg, #392633, #2b202c);
+        color: inherit;
+        text-decoration: none;
+        transition: border-color .2s ease, transform .2s ease;
+      }
+
+      .game:hover { transform: translateY(-3px); border-color: #f0abc2; }
+      .game:focus-visible, .portfolio:focus-visible { outline: 3px solid #f0abc2; outline-offset: 4px; }
+      .game h2 { margin: .8rem 0 .4rem; font-family: Georgia, serif; font-size: 1.7rem; }
+      .game p { margin: 0; color: #dfcbd2; line-height: 1.6; }
+      .play { margin-top: auto; padding-top: 1.5rem; color: #ffd2e0; font-weight: 800; }
+      .portfolio { display: inline-block; margin-top: 1.5rem; color: #ffd2e0; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
   </head>
   <body>
-    <p>Opening Durru Isayeva’s portfolio. <a href="under-the-sakura/index.html">Continue to the site</a>.</p>
+    <main>
+      <p class="eyebrow">DURRU ISAYEVA · INTERACTIVE PORTFOLIO</p>
+      <h1>Choose your game</h1>
+      <p class="intro">Explore my projects through two different games. Pick a path below, or visit the full portfolio.</p>
+      <section class="games" aria-label="Available games">
+        <a class="game" href="play.html">
+          <span class="eyebrow">PLATFORM ADVENTURE</span>
+          <h2>Starlight Path</h2>
+          <p>Travel across the night sky, light beacons, and uncover my CV.</p>
+          <span class="play">Play Starlight Path →</span>
+        </a>
+        <a class="game" href="under-the-sakura/play.html">
+          <span class="eyebrow">CAMPUS ESCAPE</span>
+          <h2>ADA Escape</h2>
+          <p>Explore the campus, find hidden stations, solve puzzles, and collect achievement prizes.</p>
+          <span class="play">Play ADA Escape →</span>
+        </a>
+      </section>
+      <a class="portfolio" href="under-the-sakura/index.html">Visit Durru’s portfolio →</a>
+    </main>
   </body>
 </html>
